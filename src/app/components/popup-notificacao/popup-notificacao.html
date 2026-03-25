@@ -1,0 +1,42 @@
+@if (visivel) {
+  <div class="popup-overlay">
+    <div class="popup-container">
+      <div class="popup-header">
+        <div class="popup-icon">
+          ✓
+        </div>
+        <h3>Notificação</h3>
+      </div>
+      
+      <div class="popup-content">
+        <p>{{ mensagem }}</p>
+        <div class="endereco-resumo">
+          <div class="resumo-linha">
+            <span class="resumo-label">CEP:</span>
+            <span class="resumo-value">{{ formatarCep(cep) }}</span>
+          </div>
+          <div class="resumo-linha">
+            <span class="resumo-label">Logradouro:</span>
+            <span class="resumo-value">{{ logradouro }}</span>
+          </div>
+          @if (bairro) {
+            <div class="resumo-linha">
+              <span class="resumo-label">Bairro:</span>
+              <span class="resumo-value">{{ bairro }}</span>
+            </div>
+          }
+          <div class="resumo-linha">
+            <span class="resumo-label">Localidade:</span>
+            <span class="resumo-value">{{ localidade }}/{{ uf }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="popup-actions">
+        <button class="fechar-btn" (click)="fechar()">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+}

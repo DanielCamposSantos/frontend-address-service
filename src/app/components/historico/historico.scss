@@ -1,0 +1,214 @@
+@import "../../variables.scss";
+
+$status-sucesso: #28a745;
+$status-erro: #dc3545;
+$historico-gap: 20px;
+$historico-padding: $spacing-md;
+
+.historico-section {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-md;
+}
+
+.historico-header {
+  margin-bottom: $spacing-lg;
+  border-bottom: 2px solid $border-color;
+  padding-bottom: $spacing-sm;
+  
+  h2 {
+    color: $text-primary;
+    font-size: 20px;
+    margin: 0;
+  }
+}
+
+.historico-filtros {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+
+  input {
+    flex: 1;
+    padding: $spacing-sm;
+    border-radius: $border-radius;
+    border: 1px solid $border-color;
+    font-size: 14px;
+  }
+
+  .search-btn,
+  .clear-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .search-btn {
+    background: $accent-color;
+    color: #fff;
+  }
+
+  .clear-btn {
+    background: #f1f3f5;
+    color: $text-primary;
+  }
+}
+
+.paginacao-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-lg;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-md;
+  border-top: 1px solid $border-color;
+}
+
+@media (max-width:450px) {
+  .paginacao-controls {
+    flex-direction: column;
+  }
+}
+
+.paginacao-btn {
+  padding: 8px 16px;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background: $bg-white;
+  color: $text-primary;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background: $accent-color;
+    color: white;
+    border-color: $accent-color;
+    transform: translateY(-1px);
+    box-shadow: $shadow-sm;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.paginacao-info {
+  color: $text-secondary;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.info-mensagem {
+  color: $delete-color;
+  margin-bottom: $spacing-sm;
+}
+
+
+.historico-lista {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.historico-item {
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: $historico-padding;
+  background: $bg-white;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: $card-hover;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.historico-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $historico-gap;
+  margin-bottom: $spacing-md;
+  
+  .info-grupo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+  
+  .info-label {
+    color: $text-secondary;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  
+  .info-value {
+    color: $text-primary;
+    font-size: 14px;
+  }
+  
+  .status-sucesso {
+    color: $status-sucesso;
+    font-weight: 500;
+  }
+  
+  .status-erro {
+    color: $status-erro;
+    font-weight: 500;
+  }
+}
+
+.historico-actions {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: flex-end;
+  padding-top: $spacing-sm;
+  border-top: 1px solid $border-color;
+  
+  button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: $shadow-sm;
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+  
+  .edit-btn {
+    background: $edit-color;
+    color: white;
+    
+    &:hover {
+      background: $edit-hover;
+    }
+  }
+  
+  .delete-btn {
+    background: $delete-color;
+    color: white;
+    
+    &:hover {
+      background: $delete-hover;
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-xl;
+  color: $text-secondary;
+  font-size: 14px;
+}

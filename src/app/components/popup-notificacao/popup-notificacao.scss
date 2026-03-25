@@ -1,0 +1,144 @@
+@import "../../variables.scss";
+$popup-overlay-bg: rgba(0, 0, 0, 0.5);
+$popup-bg: #ffffff;
+$popup-border-radius: $border-radius-lg;
+$popup-max-width: 450px;
+$popup-icon-bg: #28a745;
+$popup-icon-size: 50px;
+$popup-animation-duration: 0.3s;
+$resumo-bg: #f8f9fa;
+$resumo-border-radius: $border-radius;
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $popup-overlay-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn $popup-animation-duration ease;
+}
+
+.popup-container {
+  background: $popup-bg;
+  border-radius: $popup-border-radius;
+  max-width: $popup-max-width;
+  width: 90%;
+  box-shadow: $shadow-md;
+  animation: slideIn $popup-animation-duration ease;
+}
+
+.popup-header {
+  text-align: center;
+  padding: $spacing-lg $spacing-lg $spacing-md;
+  border-bottom: 1px solid $border-color;
+  
+  .popup-icon {
+    width: $popup-icon-size;
+    height: $popup-icon-size;
+    background: $popup-icon-bg;
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: $spacing-md;
+  }
+  
+  h3 {
+    color: $text-primary;
+    font-size: 20px;
+    margin: 0;
+  }
+}
+
+.popup-content {
+  padding: $spacing-lg;
+  
+  p {
+    color: $text-secondary;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: $spacing-lg;
+  }
+  
+  .endereco-resumo {
+    background: $resumo-bg;
+    border-radius: $resumo-border-radius;
+    padding: $spacing-md;
+    
+    .resumo-linha {
+      display: flex;
+      margin-bottom: $spacing-sm;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    .resumo-label {
+      min-width: 80px;
+      color: $text-secondary;
+      font-weight: 500;
+      font-size: 13px;
+    }
+    
+    .resumo-value {
+      color: $text-primary;
+      font-size: 13px;
+      flex: 1;
+    }
+  }
+}
+
+.popup-actions {
+  padding: $spacing-md $spacing-lg $spacing-lg;
+  text-align: center;
+  
+  .fechar-btn {
+    padding: 10px 24px;
+    background: $accent-color;
+    color: white;
+    border: none;
+    border-radius: $border-radius;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: $accent-hover;
+      transform: translateY(-1px);
+      box-shadow: $shadow-sm;
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

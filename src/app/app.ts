@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { MainBackgound } from "./components/main-backgound/main-backgound";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MainBackgound],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

@@ -1,0 +1,192 @@
+@import '../../variables.scss';
+
+.main-background {
+  min-height: $min-height;
+  background: linear-gradient(135deg, $bg-gradient-start 0%, $bg-gradient-end 100%);
+  padding: $spacing-xl;
+  display: flex;
+  justify-content: center;
+
+}
+
+
+.busca-section {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-md;
+  margin-bottom: $spacing-lg;
+
+  .busca-placeholder {
+    text-align: center;
+
+    h1 {
+      color: $text-primary;
+      font-size: 28px;
+      margin-bottom: $spacing-sm;
+    }
+
+    p {
+      color: $text-secondary;
+      font-size: 14px;
+      margin-bottom: $spacing-lg;
+    }
+
+    .busca-form-placeholder {
+      display: flex;
+      gap: $spacing-md;
+      justify-content: center;
+
+      input {
+        flex: 1;
+        max-width: 300px;
+        padding: 12px $spacing-md;
+        border: 1px solid $border-color;
+        border-radius: $border-radius;
+        font-size: 16px;
+        background: $bg-white;
+
+        &:disabled {
+          background: $bg-gradient-start;
+          cursor: not-allowed;
+        }
+      }
+
+      button {
+        padding: 12px 24px;
+        background: $accent-color;
+        color: white;
+        border: none;
+        border-radius: $border-radius;
+        font-size: 16px;
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+.enderecos-section {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-md;
+  margin-bottom: $spacing-lg;
+
+  .enderecos-placeholder {
+    h2 {
+      color: $text-primary;
+      font-size: 20px;
+      margin-bottom: $spacing-lg;
+      border-bottom: 2px solid $border-color;
+      padding-bottom: $spacing-sm;
+    }
+
+    .card-placeholder {
+      border: 1px solid $border-color;
+      border-radius: $border-radius;
+      padding: $spacing-md;
+      background: $bg-white;
+
+      .card-content {
+        p {
+          margin: $spacing-sm 0;
+          color: $text-secondary;
+
+          &:first-child {
+            color: $text-primary;
+            font-weight: 500;
+          }
+        }
+
+        .actions-placeholder {
+          margin-top: $spacing-md;
+          display: flex;
+          gap: $spacing-sm;
+
+          button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: $border-radius;
+            cursor: not-allowed;
+            font-size: 14px;
+
+            &:first-child {
+              background: #28a745;
+              color: white;
+              opacity: 0.7;
+            }
+
+            &:last-child {
+              background: #dc3545;
+              color: white;
+              opacity: 0.7;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.historico-section {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-md;
+
+  .historico-placeholder {
+    h2 {
+      color: $text-primary;
+      font-size: 20px;
+      margin-bottom: $spacing-lg;
+      border-bottom: 2px solid $border-color;
+      padding-bottom: $spacing-sm;
+    }
+
+    .historico-item-placeholder {
+      border: 1px solid $border-color;
+      border-radius: $border-radius;
+      padding: $spacing-md;
+      background: $bg-white;
+
+      .historico-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: $spacing-md;
+
+        span {
+          color: $text-secondary;
+          font-size: 14px;
+        }
+
+        .actions-placeholder {
+          display: flex;
+          gap: $spacing-sm;
+
+          button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: $border-radius;
+            cursor: not-allowed;
+            font-size: 14px;
+
+            &:first-child {
+              background: #28a745;
+              color: white;
+              opacity: 0.7;
+            }
+
+            &:last-child {
+              background: #dc3545;
+              color: white;
+              opacity: 0.7;
+            }
+          }
+        }
+      }
+    }
+  }
+}

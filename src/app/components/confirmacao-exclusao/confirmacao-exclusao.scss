@@ -1,0 +1,47 @@
+@import '../../variables.scss';
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+.confirm-container {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  width: min(90%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  box-shadow: $shadow-md;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}
+
+.cancel-btn,
+.delete-btn {
+  padding: 8px 14px;
+  border-radius: $border-radius;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: $border-color;
+  color: $text-primary;
+}
+
+.delete-btn {
+  background: $delete-color;
+  color: white;
+}

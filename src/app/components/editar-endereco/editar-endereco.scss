@@ -1,0 +1,114 @@
+@import '../../variables.scss';
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  padding: $spacing-xl;
+  border-bottom: 1px solid $border-color;
+
+  h3 {
+    margin: 0;
+    color: $text-primary;
+    font-size: 18px;
+  }
+}
+
+.modal-content {
+  padding: $spacing-xl;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  label {
+    font-weight: 500;
+    color: $text-primary;
+    font-size: 14px;
+  }
+
+  .form-input {
+    padding: 10px 12px;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $accent-color;
+    }
+
+    &.uf-input {
+      max-width: 60px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.modal-actions {
+  padding: $spacing-xl;
+  border-top: 1px solid $border-color;
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-md;
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &.cancel-btn {
+      background: $bg-white;
+      color: $text-secondary;
+      border: 1px solid $border-color;
+
+      &:hover {
+        background: $card-hover;
+      }
+    }
+
+    &.save-btn {
+      background: $edit-color;
+      color: white;
+
+      &:hover {
+        background: $edit-hover;
+        transform: translateY(-1px);
+        box-shadow: $shadow-sm;
+      }
+    }
+  }
+}

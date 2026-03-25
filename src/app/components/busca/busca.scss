@@ -1,0 +1,86 @@
+@import '../../variables.scss';
+
+$busca-padding: $spacing-xl;
+$busca-max-width: 400px;
+
+.busca-section {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  padding: $busca-padding;
+  box-shadow: $shadow-md;
+  margin-bottom: $spacing-lg;
+}
+
+.busca-container {
+  text-align: center;
+
+  h1 {
+    color: $text-primary;
+    font-size: 28px;
+    margin-bottom: $spacing-sm;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 14px;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+
+.busca-form {
+  display: flex;
+  gap: $spacing-md;
+  justify-content: center;
+
+  .cep-input {
+    flex: 1;
+    max-width: $busca-max-width;
+    padding: 12px $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $accent-color;
+      box-shadow: 0 0 0 3px rgba($accent-color, 0.1);
+    }
+
+    &::placeholder {
+      color: $text-secondary;
+      opacity: 0.7;
+    }
+  }
+
+  .buscar-btn {
+    padding: 12px 24px;
+    background: $accent-color;
+    color: white;
+    border: none;
+    border-radius: $border-radius;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: $accent-hover;
+      transform: translateY(-1px);
+      box-shadow: $shadow-sm;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+
+}
+
+@media (max-width: 532px) {
+  .busca-form {
+    display: flex;
+    flex-direction: column;
+  }
+}

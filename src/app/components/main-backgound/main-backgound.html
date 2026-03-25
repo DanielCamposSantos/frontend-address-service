@@ -1,0 +1,48 @@
+<div class="main-background">
+  <div class="container">
+    <app-busca 
+      [enderecos]="enderecos()"
+      (enderecoJaExiste)="onEnderecoJaExiste($event)"
+      (enderecoAdicionado)="onEnderecoAdicionado($event)"
+      (recarregarEnderecos)="onRecarregarEnderecos()"
+      (recarregarRegistros)="onRecarregarRegistro()">
+    </app-busca>
+
+    <app-enderecos 
+      [enderecos]="enderecos()" 
+      [paginaAtual]="paginaAtual()"
+      [totalPaginas]="totalPaginas()"
+      (editarEndereco)="onEditarEndereco($event)"
+      (confirmarExclusao)="onConfirmarExclusao($event)"
+      (proximaPagina)="proximaPagina()"
+      (paginaAnterior)="paginaAnterior()">
+    </app-enderecos>
+
+    <app-historico></app-historico>
+  </div>
+
+  <app-popup-notificacao
+    [visivel]="popupVisivel()"
+    [cep]="popupCep()"
+    [logradouro]="popupLogradouro()"
+    [bairro]="popupBairro()"
+    [localidade]="popupLocalidade()"
+    [uf]="popupUf()"
+    [mensagem]="popupMensagem()"
+    (fecharEvent)="fecharPopup()">
+  </app-popup-notificacao>
+
+  <app-editar-endereco
+    [visivel]="modalEdicaoVisivel()"
+    [endereco]="enderecoEditando()"
+    (salvarEvent)="onSalvarEdicao($event)"
+    (cancelarEvent)="onCancelarEdicao()">
+  </app-editar-endereco>
+
+  <app-confirmacao-exclusao
+    [visivel]="confirmacaoVisivel()"
+    [endereco]="enderecoParaExcluir()"
+    (confirmar)="onExcluirConfirmado()"
+    (cancelar)="onCancelarExclusao()">
+  </app-confirmacao-exclusao>
+</div>

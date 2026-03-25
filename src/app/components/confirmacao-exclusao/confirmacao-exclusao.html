@@ -1,0 +1,12 @@
+@if (visivel) {
+  <div class="confirm-overlay">
+    <div class="confirm-container">
+      <h3>Confirmar exclusão</h3>
+      <p>Tem certeza que deseja excluir o endereço <strong>{{ endereco?.cep }}</strong>?</p>
+      <div class="confirm-actions">
+        <button class="cancel-btn" (click)="onCancelar()">Cancelar</button>
+        <button class="delete-btn" (click)="onConfirmar()">Excluir</button>
+      </div>
+    </div>
+  </div>
+}

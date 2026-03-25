@@ -1,0 +1,71 @@
+<div class="historico-section">
+  <div class="historico-header">
+    <h2>HISTÓRICO DE REGISTROS</h2>
+  </div>
+
+  <div class="historico-filtros">
+    <input
+      type="text"
+      placeholder="Filtrar por CEP"
+      [value]="filtroCep()"
+      (input)="filtroCep.set($any($event.target).value)"
+      (keyup.enter)="buscarPorCep()"
+    />
+    <button class="search-btn" (click)="buscarPorCep()">Buscar</button>
+    <button class="clear-btn" (click)="limparFiltro()">Limpar</button>
+  </div>
+
+  <div class="info-mensagem" *ngIf="mensagemErro()">{{ mensagemErro() }}</div>
+  <div class="info-mensagem" *ngIf="carregando()">Carregando...</div>
+
+  <div class="historico-lista">
+    @for (registro of historico(); track registro.id) {
+      <div class="historico-item">
+        <div class="historico-info">
+          <div class="info-grupo">
+            <span class="info-label">ID:</span>
+            <span class="info-value">{{ registro.id }}</span>
+          </div>
+          <div class="info-grupo">
+            <span class="info-label">CEP:</span>
+            <span class="info-value">{{ registro.cep }}</span>
+          </div>
+          <div class="info-grupo">
+            <span class="info-label">Status:</span>
+            <span class="info-value" [class.status-sucesso]="registro.status === 'SUCCESS'" [class.status-erro]="registro.status !== 'SUCCESS'">
+              {{ registro.status }}
+            </span>
+          </div>
+          <div class="info-grupo">
+            <span class="info-label">Erro:</span>
+            <span class="info-value">{{ registro.errorMessage || '-' }}</span>
+          </div>
+          <div class="info-grupo">
+            <span class="info-label">Criado em:</span>
+            <span class="info-value">{{ registro.createdAt }}</span>
+          </div>
+        </div>
+        <div class="historico-actions">
+          <button class="delete-btn" (click)="solicitarExclusao(registro)">🗑️ Excluir</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>Nenhum registro encontrado</p>
+      </div>
+    }
+  </div>
+
+  <div class="paginacao-controls">
+    <button class="paginacao-btn" [disabled]="paginaAtual() <= 0" (click)="voltarPagina()">⬅️ Anterior</button>
+    <span class="paginacao-info">{{ paginaAtual() + 1 }} / {{ totalPaginas() }}</span>
+    <button class="paginacao-btn" [disabled]="paginaAtual() >= totalPaginas() - 1" (click)="avancarPagina()">Próximo ➡️</button>
+  </div>
+
+  <app-confirmacao-exclusao
+    [visivel]="confirmacaoVisivel()"
+    [endereco]="registroParaExcluir()"
+    (confirmar)="confirmarExclusao()"
+    (cancelar)="cancelarExclusao()"
+  ></app-confirmacao-exclusao>
+</div>

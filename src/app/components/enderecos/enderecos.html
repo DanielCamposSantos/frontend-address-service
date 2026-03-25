@@ -1,0 +1,54 @@
+<div class="enderecos-section">
+  <div class="enderecos-header">
+    <h2>ENDEREÇOS:</h2>
+  </div>
+
+  <div class="enderecos-lista">
+    @for (endereco of enderecos; track endereco.id) {
+      <div class="endereco-card">
+        <div class="endereco-info">
+          <div class="info-linha">
+            <span class="info-label">CEP:</span>
+            <span class="info-value">{{ formatarCep(endereco.cep) }}</span>
+          </div>
+          <div class="info-linha">
+            <span class="info-label">Logradouro:</span>
+            <span class="info-value">{{ endereco.logradouro }}</span>
+          </div>
+          @if (endereco.complemento) {
+            <div class="info-linha">
+              <span class="info-label">Complemento:</span>
+              <span class="info-value">{{ endereco.complemento }}</span>
+            </div>
+          }
+          <div class="info-linha">
+            <span class="info-label">Bairro:</span>
+            <span class="info-value">{{ endereco.bairro }}</span>
+          </div>
+          <div class="info-linha">
+            <span class="info-label">Localidade/UF:</span>
+            <span class="info-value">{{ endereco.localidade }}/{{ endereco.uf }}</span>
+          </div>
+        </div>
+        <div class="endereco-actions">
+          <button class="edit-btn" (click)="onEditar(endereco)">✏️ Editar</button>
+          <button class="delete-btn" (click)="onExcluir(endereco)">🗑️ Excluir</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>Nenhum endereço encontrado</p>
+      </div>
+    }
+  </div>
+
+  <div class="paginacao-controls">
+    <button class="paginacao-btn" [disabled]="!temAnterior()" (click)="voltarPagina()">
+      ⬅️ Anterior
+    </button>
+    <span class="paginacao-info">{{ paginaAtual + 1 }} / {{ totalPaginas }}</span>
+    <button class="paginacao-btn" [disabled]="!temProxima()" (click)="avancarPagina()">
+      Próximo ➡️
+    </button>
+  </div>
+</div>

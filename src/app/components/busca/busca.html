@@ -1,0 +1,19 @@
+<div class="busca-section">
+  <div class="busca-container">
+    <h1>Adicionar Endereço</h1>
+    <p>Adicione endereços por CEP</p>
+    <div class="busca-form">
+      <input 
+        type="text" 
+        placeholder="Digite o CEP" 
+        class="cep-input"
+        [value]="cepBusca()"
+        (input)="atualizarCep($any($event.target).value)"
+        (keypress)="onKeyPress($event)"
+      >
+      <button class="buscar-btn" id="buscar" (click)="adicionarEndereco()">
+        Adicionar
+      </button>
+    </div>
+  </div>
+</div>
