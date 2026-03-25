@@ -1,12 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { CommonModule, NgForOf, NgIf } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { RegistryService, LookupRegistryGetResponse } from '../../services/registry-service';
 import { ConfirmacaoExclusao } from '../confirmacao-exclusao/confirmacao-exclusao';
 
 @Component({
   selector: 'app-historico',
   standalone: true,
-  imports: [CommonModule, NgForOf, NgIf, ConfirmacaoExclusao],
+  imports: [CommonModule, NgIf, ConfirmacaoExclusao],
   templateUrl: './historico.html',
   styleUrl: './historico.scss'
 })
